@@ -19,7 +19,7 @@ if (snap) {
 }
 
 // 2) páginas
-const fixas = ['index.html', 'comparar.html', 'quanto-posso-financiar.html', 'guias.html', 'blog.html', 'ebook.html', 'bancos.html', 'privacidade.html', 'sobre.html', 'ranking-taxas-financiamento-imobiliario.html', 'dados/ranking-taxas.csv', '404.html', 'sitemap.xml', 'robots.txt', 'CNAME'];
+const fixas = ['index.html', 'comparar.html', 'quanto-posso-financiar.html', 'guias.html', 'blog.html', 'ebook.html', 'bancos.html', 'privacidade.html', 'sobre.html', 'ranking-taxas-financiamento-imobiliario.html', 'dados/ranking-taxas.csv', 'llms.txt', '404.html', 'sitemap.xml', 'robots.txt', 'CNAME'];
 for (const f of fixas) if (!existsSync(join(raiz, f))) erros.push('arquivo ausente: ' + f);
 const bancos = readdirSync(join(raiz, 'bancos')).filter((n) => n.endsWith('.html'));
 if (bancos.length < 8) erros.push(`só ${bancos.length} páginas de banco (mínimo 8)`);

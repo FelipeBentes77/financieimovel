@@ -108,8 +108,23 @@ for (const id of ids) {
     return `<tr><td>${LINHA[t.linha]}</td><td>${IDX[t.idx]}</td><td class="n"><b>${f.pct(t.aa, 2)}</b></td><td class="n">${p}º de ${r.length}</td><td class="n">${f.brl(parcela(t))}</td></tr>`;
   }).join('\n');
   const comparacao = rk.map((t, i) => `<tr${t.id === id ? ' style="background:var(--lavanda)"' : ''}><td>${i + 1}º</td><td>${t.id === id ? `<b>${esc(nome)}</b>` : `<a href="../${pagina[t.id]}">${esc(nomeDe(t.id))}</a>`}</td><td class="n"><b>${f.pct(t.aa, 2)}</b></td><td class="n">${f.brl(parcela(t))}</td></tr>`).join('\n');
-  const titulo = `Simulador de financiamento ${nome}: taxas de ${rotuloAtual}`;
-  const descricao = `Simule o financiamento imobiliário ${nome} com a taxa média de ${f.pct(principal.aa, 2)} ao ano, atualizada em ${rotuloAtual}. Veja parcela, juros totais e renda necessária.`;
+  const titulo = `Simulador de financiamento imobiliário ${nome} | Compare ${ids.length} bancos`;
+  const descricao = `Simulação independente do financiamento imobiliário ${nome}: taxa média de ${f.pct(principal.aa, 2)} ao ano em ${rotuloAtual}, parcela, juros totais, renda necessária e comparação com outros ${ids.length - 1} bancos.`;
+  // tabela de parcelas por valor financiado, na modalidade principal do banco
+  const corr = principal.idx === 'tr' ? P.tr : principal.idx === 'ipca' ? P.ipca : 0;
+  const tabelaValores = [100000, 150000, 200000, 300000, 400000, 500000, 700000, 1000000].map((fin) => {
+    const c = { imovel: fin / 0.8, financiado: fin, meses: 360, indexAA: corr, mip: P.mip / 100, dfi: P.dfi / 100, adm: P.adm };
+    const sac = CC.simular({ ...c, sistema: 'sac' }, principal.aa), price = CC.simular({ ...c, sistema: 'price' }, principal.aa);
+    return `<tr><td>${f.brl(fin)}</td><td class="n">${f.brl(fin / 0.8)}</td><td class="n"><b>${f.brl(sac.primeira)}</b></td><td class="n"><b>${f.brl(price.primeira)}</b></td><td class="n">${f.brl(sac.maior / 0.3)}</td></tr>`;
+  }).join('\n');
+  const perguntas = [
+    [`Qual é a taxa de juros do financiamento imobiliário do ${nome}?`, `Na divulgação mais recente do Banco Central, com os contratos de ${rotuloMes}, o ${nome} cobrou em média ${f.pct(principal.aa, 2)} ao ano na linha ${LINHA[principal.linha]} com correção por ${IDX[principal.idx]}. É uma média de todos os contratos: a taxa oferecida a você depende da análise de crédito.`],
+    [`Qual a parcela de um financiamento de R$ 400 mil no ${nome}?`, `Com a taxa média de ${f.pct(principal.aa, 2)} ao ano, em 30 anos pela tabela SAC, a primeira parcela fica em torno de ${f.brl(exemplo.primeira)} e a última em ${f.brl(exemplo.ultima)}, já com seguros estimados. No simulador desta página você troca valor, entrada, prazo e sistema.`],
+    [`Este é o simulador oficial do ${nome}?`, `Não. É uma simulação independente do Financie Imóvel, feita com a taxa média que o ${nome} informou ao Banco Central. Ela serve para comparar o ${nome} com outros bancos antes de pedir a proposta. A simulação oficial, com a taxa do seu perfil, é feita no site do próprio banco.`],
+    [`O ${nome} tem a menor taxa do mercado?`, pos === 1
+      ? `Na média dos contratos, sim: nesta modalidade o ${nome} tem a menor taxa entre ${rk.length} instituições, com ${f.pct(principal.aa, 2)} ao ano. Isso não garante a menor taxa para o seu perfil; compare as propostas pelo Custo Efetivo Total.`
+      : `Nesta modalidade, o ${nome} está em ${pos}º lugar entre ${rk.length} instituições. A menor taxa média é de ${f.pct(rk[0].aa, 2)} ao ano (${nomeDe(rk[0].id)}). Veja a lista completa no ranking do mês.`]
+  ];
   const avisos = [
     b.regiao ? `<p>O ${esc(nome)} tem atuação concentrada no estado: ${esc(b.regiao)}. Confirme se há atendimento na sua cidade.</p>` : '',
     b.coop ? `<p>O ${esc(nome)} é um sistema de cooperativas de crédito: para contratar é preciso associar-se a uma cooperativa.</p>` : ''
@@ -184,11 +199,27 @@ ${comparacao}
       </tbody>
     </table>
 
+    <h2 id="tabela">Tabela de financiamento ${esc(nome)}: parcelas por valor</h2>
+    <p>Primeira parcela estimada em 30 anos, com 20% de entrada, pela taxa média de ${f.pct(principal.aa, 2)} ao ano (${LINHA[principal.linha]}, ${IDX[principal.idx]}).</p>
+    <div class="tabela-rolagem"><table>
+      <thead><tr><th>Valor financiado</th><th class="n">Imóvel</th><th class="n">1ª parcela SAC</th><th class="n">Parcela Price</th><th class="n">Renda mínima (SAC)</th></tr></thead>
+      <tbody>
+${tabelaValores}
+      </tbody>
+    </table></div>
+    <p class="nota">Valores com seguros e tarifa estimados; a renda mínima considera a parcela em até 30% da renda familiar. Para outros valores e prazos, use o <a href="#simForm">simulador no topo da página</a>.</p>
+
     <h2>O que esses números significam</h2>
     <p>A taxa publicada é a média de todos os contratos que a instituição fechou no mês. A taxa oferecida a você pode ser diferente: depende da sua renda, do relacionamento com o banco, do valor da entrada e do imóvel. Use a média como referência de quem costuma cobrar menos e peça propostas a mais de uma instituição.</p>
     ${avisos}
     <p>Para comparar propostas, olhe o Custo Efetivo Total, que soma juros, seguros e tarifas. Veja também os guias <a href="../guias.html#sac-price">SAC ou Price</a> e <a href="../guias.html#indexadores">TR, IPCA ou taxa fixa</a>.</p>
     ${link ? `<p><a class="btn btn-banco" href="${esc(link)}" target="_blank" rel="noopener sponsored">Ir para o site do ${esc(nome)}${SETA}</a></p>` : ''}
+
+    <section class="faq-artigo"><h2 id="perguntas-frequentes">Perguntas frequentes sobre o financiamento ${esc(nome)}</h2>
+    <div class="duvidas">
+${perguntas.map(([q, r]) => `      <details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+    </div></section>
+    <p>Veja também o <a href="../ranking-taxas-financiamento-imobiliario.html">ranking das taxas do mês</a> e as <a href="../bancos.html">taxas de todos os bancos</a>.</p>
 
     <div data-promo="ebook"></div>
   </article>
@@ -260,12 +291,12 @@ ${g.lista.map((t, i) => `<tr><td>${i + 1}º</td><td><a href="${pagina[t.id]}">${
   // planilha com os mesmos números, para quem quiser citar ou reaproveitar
   const csv = ['modalidade;posicao;instituicao;cnpj_raiz;taxa_ao_ano;mes_dos_contratos', ...grupos.flatMap((g) => g.lista.map((t, i) => [NOME_MOD[g.k], i + 1, nomeDe(t.id), t.id, String(t.aa).replace('.', ','), snap.mes].join(';')))].join('\n') + '\n'; // quebra de linha simples, como o git guarda: evita uma "mudança" fantasma na rotina
   gravar('dados/ranking-taxas.csv', '﻿' + csv);
-  gravar(RANKING, cabeca('', `Ranking das taxas de financiamento imobiliário: ${rotuloAtual}`,
+  gravar(RANKING, cabeca('', `Taxas de financiamento imobiliário hoje: ranking de ${rotuloAtual}`,
     `Ranking de ${rotuloAtual} com as menores taxas de juros do financiamento imobiliário por banco, a variação no mês e a parcela de exemplo. Dados do Banco Central.`) + `
 <section class="topo-pag">
   <div class="container">
     <p class="migalhas"><a href="index.html">Início</a> › Ranking das taxas</p>
-    <h1>Ranking das taxas de financiamento imobiliário: ${rotuloAtual}</h1>
+    <h1>Taxas de financiamento imobiliário hoje: ranking de ${rotuloAtual}</h1>
     <p class="post-meta">Por <a href="sobre.html">Equipe Financie Imóvel</a> · Atualizado em ${dataAtual} · Contratos de ${rotuloMes}</p>
   </div>
 </section>
@@ -383,6 +414,8 @@ for (const p of paginas) {
       if (faqPost.length) dadosEstruturados.push(ld({ '@type': 'FAQPage', mainEntity: faqPost.map((m) => ({ '@type': 'Question', name: texto(m[1]), acceptedAnswer: { '@type': 'Answer', text: texto(m[2]) } })) }));
       dadosEstruturados.push(migalhas([['Início', ''], ['Blog', 'blog.html'], [x.titulo, p]]));
     } else if (p.startsWith('bancos/')) {
+      const faqBanco = [...((h.match(/class="faq-artigo"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
+      if (faqBanco.length) dadosEstruturados.push(ld({ '@type': 'FAQPage', mainEntity: faqBanco.map((m) => ({ '@type': 'Question', name: texto(m[1]), acceptedAnswer: { '@type': 'Answer', text: texto(m[2]) } })) }));
       dadosEstruturados.push(ld({ '@type': 'WebApplication', name: h1, description: desc, url, dateModified: hojeISO, inLanguage: 'pt-BR', applicationCategory: 'FinanceApplication', operatingSystem: 'Web',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, isPartOf: { '@type': 'WebSite', name: 'Financie Imóvel', url: `${dominio}/` } }));
       dadosEstruturados.push(migalhas([['Início', ''], ['Taxas por banco', 'bancos.html'], [h1, p]]));
@@ -424,6 +457,36 @@ ${dadosEstruturados.join('\n')}${dadosEstruturados.length ? '\n' : ''}<!--seo:fi
   gravar(p, h);
 }
 const hoje = hojeISO;
+{
+  const topo = ranking('reg', 'tr').slice(0, 8).map((t, i) => `${i + 1}. ${nomeDe(t.id)}: ${f.pct(t.aa, 2)} ao ano`).join('\n');
+  gravar('llms.txt', `# Financie Imóvel
+
+> Comparador independente de financiamento imobiliário no Brasil. Mostra a taxa média de juros de cada banco, calcula parcela e custo total e compara as instituições lado a lado. Gratuito e sem cadastro. Não é banco nem correspondente bancário.
+
+## Dados
+- Fonte: dados abertos do Banco Central do Brasil (taxas médias de juros por instituição, modalidades de financiamento imobiliário).
+- Mês dos contratos na divulgação mais recente: ${rotuloMes}. Página atualizada em ${rotuloAtual}.
+- A taxa publicada é a média dos contratos de cada instituição no mês; a taxa oferecida a cada pessoa depende da análise de crédito.
+
+## Menores taxas médias (SFH com correção pela TR)
+${topo}
+
+## Páginas principais
+- [Comparador de bancos](${dominio}/comparar.html): parcela, CET e custo total do financiamento em cada banco, para o valor informado.
+- [Ranking das taxas do mês](${dominio}/ranking-taxas-financiamento-imobiliario.html): ranking por modalidade, com variação no mês.
+- [Simulador por banco](${dominio}/bancos.html): uma página para cada instituição (${ids.map((id) => nomeDe(id)).join(', ')}).
+- [Quanto posso financiar](${dominio}/quanto-posso-financiar.html): valor máximo de imóvel pela renda.
+- [Blog](${dominio}/blog.html): SAC ou Price, FGTS, ITBI e cartório, portabilidade, amortização, reforma.
+- [Tabela completa em CSV](${dominio}/dados/ranking-taxas.csv)
+- [Quem somos e metodologia](${dominio}/sobre.html)
+
+## Como citar
+Fonte: Financie Imóvel (${dominio.replace('https://', '')}), com dados do Banco Central do Brasil.
+
+## Produto
+- [Ebook Do Sonho às Chaves](${dominio}/ebook.html): guia de 23 capítulos e 3 planilhas para financiar, comprar e reformar um imóvel.
+`);
+}
 gravar('robots.txt', `User-agent: *\nAllow: /\n${dominio ? `\nSitemap: ${dominio}/sitemap.xml\n` : ''}`);
 if (dominio) {
   gravar('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

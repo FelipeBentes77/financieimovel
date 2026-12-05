@@ -1,0 +1,33 @@
+# Financie Imóvel
+
+> Comparador independente de financiamento imobiliário no Brasil. Mostra a taxa média de juros de cada banco, calcula parcela e custo total e compara as instituições lado a lado. Gratuito e sem cadastro. Não é banco nem correspondente bancário.
+
+## Dados
+- Fonte: dados abertos do Banco Central do Brasil (taxas médias de juros por instituição, modalidades de financiamento imobiliário).
+- Mês dos contratos na divulgação mais recente: outubro de 2026. Página atualizada em dezembro de 2026.
+- A taxa publicada é a média dos contratos de cada instituição no mês; a taxa oferecida a cada pessoa depende da análise de crédito.
+
+## Menores taxas médias (SFH com correção pela TR)
+1. Caixa: 7,87% ao ano
+2. Poupex: 8,48% ao ano
+3. Inter: 9,09% ao ano
+4. Sicoob: 9,89% ao ano
+5. Banpará: 10,38% ao ano
+6. Banese: 10,44% ao ano
+7. Banrisul: 10,49% ao ano
+8. Banco do Brasil: 10,56% ao ano
+
+## Páginas principais
+- [Comparador de bancos](https://www.financieimovel.com.br/comparar.html): parcela, CET e custo total do financiamento em cada banco, para o valor informado.
+- [Ranking das taxas do mês](https://www.financieimovel.com.br/ranking-taxas-financiamento-imobiliario.html): ranking por modalidade, com variação no mês.
+- [Simulador por banco](https://www.financieimovel.com.br/bancos.html): uma página para cada instituição (Caixa, Santander, Poupex, Banpará, Banrisul, Banestes, Sicoob, Banese, Itaú, Sicredi, Bradesco, Inter, Banco do Brasil, Banco Semear, Daycoval, BARI CIA HIPOTECÁRIA, Banco Bari, BRB).
+- [Quanto posso financiar](https://www.financieimovel.com.br/quanto-posso-financiar.html): valor máximo de imóvel pela renda.
+- [Blog](https://www.financieimovel.com.br/blog.html): SAC ou Price, FGTS, ITBI e cartório, portabilidade, amortização, reforma.
+- [Tabela completa em CSV](https://www.financieimovel.com.br/dados/ranking-taxas.csv)
+- [Quem somos e metodologia](https://www.financieimovel.com.br/sobre.html)
+
+## Como citar
+Fonte: Financie Imóvel (www.financieimovel.com.br), com dados do Banco Central do Brasil.
+
+## Produto
+- [Ebook Do Sonho às Chaves](https://www.financieimovel.com.br/ebook.html): guia de 23 capítulos e 3 planilhas para financiar, comprar e reformar um imóvel.
