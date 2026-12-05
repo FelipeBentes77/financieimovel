@@ -335,6 +335,111 @@ ${tabelas}
 ` + pe(''));
 }
 
+/* ---------- páginas por valor financiado ("financiamento de R$ 300 mil") ---------- */
+const VALORES = [150000, 200000, 250000, 300000, 350000, 400000, 500000, 600000, 700000, 800000, 1000000];
+const rotuloValor = (v) => v >= 1000000 ? `R$ ${v / 1000000} milhão` : `R$ ${v / 1000} mil`;
+const paginaValor = (v) => `financiamento/financiamento-de-${v >= 1000000 ? v / 1000000 + '-milhao' : v / 1000 + '-mil'}.html`;
+const linksValores = (r) => VALORES.map((v) => `<a href="${r}${paginaValor(v)}">${rotuloValor(v)}</a>`).join('');
+{
+  mkdirSync(join(raiz, 'financiamento'), { recursive: true });
+  for (const n of readdirSync(join(raiz, 'financiamento'))) if (n.endsWith('.html') && !VALORES.some((v) => paginaValor(v) === 'financiamento/' + n)) rmSync(join(raiz, 'financiamento', n));
+  const lista = ranking('reg', 'tr');
+  const nacionais = lista.filter((t) => !(BANCOS[t.id] || {}).regiao);
+  const ref = nacionais.length ? nacionais : lista;
+  const mediana = ref[Math.floor((ref.length - 1) / 2)].aa, menor = lista[0];
+  const sim = (fin, aa, meses, sistema) => CC.simular({ imovel: fin / 0.8, financiado: fin, meses, sistema, indexAA: P.tr, mip: P.mip / 100, dfi: P.dfi / 100, adm: P.adm }, aa);
+  for (const v of VALORES) {
+    const R$ = rotuloValor(v), imovel = v / 0.8, entrada = imovel - v;
+    const sac = sim(v, mediana, 360, 'sac'), price = sim(v, mediana, 360, 'price');
+    const melhor = sim(v, menor.aa, 360, 'sac');
+    const porBanco = lista.map((t, i) => { const a = sim(v, t.aa, 360, 'sac'), b = sim(v, t.aa, 360, 'price');
+      return `<tr><td>${i + 1}º</td><td><a href="../${pagina[t.id]}">${esc(nomeDe(t.id))}</a>${(BANCOS[t.id] || {}).regiao ? ' <small class="muted">(regional)</small>' : ''}</td><td class="n"><b>${f.pct(t.aa, 2)}</b></td><td class="n">${f.brl(a.primeira)}</td><td class="n">${f.brl(b.primeira)}</td><td class="n">${f.brl(a.maior / 0.3)}</td></tr>`; }).join('\n');
+    const porPrazo = [15, 20, 25, 30, 35].map((anos) => { const a = sim(v, mediana, anos * 12, 'sac'), b = sim(v, mediana, anos * 12, 'price');
+      return `<tr><td>${anos} anos</td><td class="n">${f.brl(a.primeira)}</td><td class="n">${f.brl(a.ultima)}</td><td class="n">${f.brl(a.juros)}</td><td class="n">${f.brl(b.primeira)}</td><td class="n">${f.brl(b.juros)}</td></tr>`; }).join('\n');
+    const faq = [
+      [`Qual o valor da parcela de um financiamento de ${R$}?`, `Em 30 anos, pela taxa mediana dos bancos (${f.pct(mediana, 2)} ao ano, SFH com TR), a primeira parcela fica em torno de ${f.brl(sac.primeira)} na tabela SAC e ${f.brl(price.primeira)} na Price, já com seguros estimados. Na SAC a parcela cai todo mês e termina em cerca de ${f.brl(sac.ultima)}.`],
+      [`Quanto preciso ganhar para financiar ${R$}?`, `Os bancos costumam limitar a parcela a cerca de 30% da renda familiar bruta. Para ${R$} em 30 anos, isso pede renda de aproximadamente ${f.brl(sac.maior / 0.3)} na tabela SAC ou ${f.brl(price.maior / 0.3)} na Price. A renda pode ser somada com a de cônjuge ou familiares.`],
+      [`Qual banco tem a menor parcela para ${R$}?`, `Pela taxa média divulgada pelo Banco Central, o primeiro lugar é ${nomeDe(menor.id)}, com ${f.pct(menor.aa, 2)} ao ano e primeira parcela de cerca de ${f.brl(melhor.primeira)} na SAC. É uma média de todos os contratos: a taxa do seu perfil pode ser diferente, então vale pedir proposta em mais de um banco.`],
+      [`Quanto de entrada preciso para financiar ${R$}?`, `A maioria dos bancos financia até 80% do valor do imóvel. Para financiar ${R$}, o imóvel seria de cerca de ${f.brl(imovel)}, com ${f.brl(entrada)} de entrada. Reserve ainda algo entre 4% e 5% do valor do imóvel (${f.brl(imovel * 0.04)} a ${f.brl(imovel * 0.05)}) para ITBI, cartório e avaliação.`],
+      [`Quanto pago de juros no total?`, `Em 30 anos, pela taxa mediana, os juros somam cerca de ${f.brl(sac.juros)} na tabela SAC e ${f.brl(price.juros)} na Price, sem contar a correção pela TR. Prazos menores e amortizações extras reduzem bastante esse total.`]
+    ];
+    const titulo = `Financiamento de ${R$}: parcela, renda e juros em ${anoAtual}`;
+    const descricao = `Financiamento de ${R$} em 30 anos: parcela a partir de ${f.brl(melhor.primeira)}, renda necessária de cerca de ${f.brl(sac.maior / 0.3)}, comparação entre ${lista.length} bancos e juros totais. Atualizado em ${rotuloAtual}.`;
+    gravar(paginaValor(v), cabeca('../', titulo, descricao, 'planejamento') + `
+<section class="topo-pag">
+  <div class="container">
+    <p class="migalhas"><a href="../index.html">Início</a> › <a href="../quanto-posso-financiar.html">Quanto posso financiar</a> › ${R$}</p>
+    <h1>Financiamento de ${R$}: parcela, juros e renda necessária</h1>
+    <p class="post-meta">Por <a href="../sobre.html">Equipe Financie Imóvel</a> · Atualizado em ${rotuloAtual} · Taxas do Banco Central (contratos de ${rotuloMes})</p>
+  </div>
+</section>
+<div class="container post">
+  <article class="artigo">
+    <p class="lide">Para financiar <b>${R$}</b> em 30 anos, a primeira parcela fica entre <b>${f.brl(melhor.primeira)}</b> e <b>${f.brl(sim(v, lista[lista.length - 1].aa, 360, 'sac').primeira)}</b> na tabela SAC, conforme o banco. Pela taxa mediana do mercado (${f.pct(mediana, 2)} ao ano), a renda familiar necessária é de cerca de <b>${f.brl(sac.maior / 0.3)}</b>.</p>
+
+    <div class="resumo-valor">
+      <div><span>1ª parcela SAC</span><b>${f.brl(sac.primeira)}</b></div>
+      <div><span>Parcela Price</span><b>${f.brl(price.primeira)}</b></div>
+      <div><span>Renda necessária</span><b>${f.brl(sac.maior / 0.3)}</b></div>
+      <div><span>Entrada (20%)</span><b>${f.brl(entrada)}</b></div>
+    </div>
+    <div class="cta-linha"><p>Simule ${R$} com a sua entrada e o seu prazo, em todos os bancos.</p><a class="btn btn-acao" href="../comparar.html?v=${imovel}&e=${entrada}&p=30&s=sac">Comparar bancos${SETA}</a></div>
+
+    <h2 id="por-banco">Parcela de ${R$} em cada banco</h2>
+    <p>Linha SFH com correção pela TR, 30 anos, imóvel de ${f.brl(imovel)} com 20% de entrada.</p>
+    <div class="tabela-rolagem"><table>
+      <thead><tr><th>Posição</th><th>Banco</th><th class="n">Taxa ao ano</th><th class="n">1ª parcela SAC</th><th class="n">Parcela Price</th><th class="n">Renda mínima</th></tr></thead>
+      <tbody>
+${porBanco}
+      </tbody>
+    </table></div>
+    <p class="nota">Taxa média de cada instituição na divulgação mais recente do Banco Central (contratos de ${rotuloMes}), com seguros e tarifa estimados. A renda mínima considera a parcela em até 30% da renda familiar.</p>
+
+    <div class="anuncio" data-formato="faixa" data-bloco="calculadora"></div>
+
+    <h2 id="por-prazo">${R$} em 15, 20, 25, 30 ou 35 anos</h2>
+    <p>Pela taxa mediana de ${f.pct(mediana, 2)} ao ano. Prazo menor aumenta a parcela e reduz muito os juros.</p>
+    <div class="tabela-rolagem"><table>
+      <thead><tr><th>Prazo</th><th class="n">1ª parcela SAC</th><th class="n">Última SAC</th><th class="n">Juros SAC</th><th class="n">Parcela Price</th><th class="n">Juros Price</th></tr></thead>
+      <tbody>
+${porPrazo}
+      </tbody>
+    </table></div>
+
+    <h2 id="entrada">Entrada e custos da compra</h2>
+    <ul>
+      <li><b>Imóvel:</b> cerca de ${f.brl(imovel)}, já que os bancos financiam em geral até 80% do valor.</li>
+      <li><b>Entrada:</b> ${f.brl(entrada)}. O saldo do FGTS pode entrar nessa conta.</li>
+      <li><b>ITBI, cartório e avaliação:</b> reserve de ${f.brl(imovel * 0.04)} a ${f.brl(imovel * 0.05)}, conforme a cidade.</li>
+    </ul>
+    <p>Veja os detalhes em <a href="../blog/itbi-cartorio-e-custos-de-comprar-um-imovel.html">ITBI, cartório e outros custos</a>, <a href="../blog/como-usar-o-fgts-na-compra-do-imovel.html">como usar o FGTS</a> e <a href="../blog/sac-ou-price-qual-tabela-escolher.html">SAC ou Price</a>.</p>
+
+    <section class="faq-artigo"><h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+    <div class="duvidas">
+${faq.map(([q, r]) => `      <details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n')}
+    </div></section>
+
+    <h2 id="outros-valores">Outros valores</h2>
+    <p class="links-valores">${linksValores('../')}</p>
+
+    <div data-promo="ebook"></div>
+  </article>
+  <aside class="lateral-post">
+    <div class="caixa"><h3>Quanto posso financiar?</h3><p class="muted" style="font-size:.93rem">Descubra o valor máximo de imóvel que cabe na sua renda.</p><a class="btn btn-acao btn-bloco" href="../quanto-posso-financiar.html">Calcular agora${SETA}</a></div>
+    <div class="caixa"><h3>Ranking do mês</h3><p class="muted" style="font-size:.93rem">As menores taxas de cada modalidade, com variação no mês.</p><a class="btn btn-claro btn-bloco" href="../ranking-taxas-financiamento-imobiliario.html">Ver o ranking</a></div>
+    <div class="anuncio" data-formato="retangulo" data-bloco="bancos_lateral"></div>
+    <div data-promo="ebook-lateral"></div>
+  </aside>
+</div>
+` + pe('../'));
+  }
+  // links para as páginas por valor na home e na calculadora de renda
+  for (const arq of ['index.html', 'quanto-posso-financiar.html']) {
+    const h = ler(arq);
+    if (/<!--valores:inicio-->/.test(h)) gravar(arq, h.replace(/<!--valores:inicio-->[\s\S]*?<!--valores:fim-->/, () => `<!--valores:inicio-->${linksValores('')}<!--valores:fim-->`));
+  }
+}
+
 /* ---------- lista de artigos dentro de blog.html ---------- */
 {
   const MES_CURTO = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
@@ -378,7 +483,8 @@ const paginas = [
   // arquivos google*.html são a prova de propriedade do Search Console: não mexer nem listar
   ...readdirSync(raiz).filter((n) => n.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(n)),
   ...readdirSync(join(raiz, 'blog')).filter((n) => n.endsWith('.html')).map((n) => 'blog/' + n),
-  ...readdirSync(join(raiz, 'bancos')).filter((n) => n.endsWith('.html')).map((n) => 'bancos/' + n)
+  ...readdirSync(join(raiz, 'bancos')).filter((n) => n.endsWith('.html')).map((n) => 'bancos/' + n),
+  ...readdirSync(join(raiz, 'financiamento')).filter((n) => n.endsWith('.html')).map((n) => 'financiamento/' + n)
 ];
 // data das páginas no sitemap: a mais recente entre a virada do mês vigente e a última troca de taxas
 const hojeISO = [`${anoAtual}-${mesAtual}-01`, (snap.geradoEm || '').slice(0, 10)].sort().pop();
@@ -413,6 +519,11 @@ for (const p of paginas) {
       const faqPost = [...((h.match(/class="faq-artigo"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
       if (faqPost.length) dadosEstruturados.push(ld({ '@type': 'FAQPage', mainEntity: faqPost.map((m) => ({ '@type': 'Question', name: texto(m[1]), acceptedAnswer: { '@type': 'Answer', text: texto(m[2]) } })) }));
       dadosEstruturados.push(migalhas([['Início', ''], ['Blog', 'blog.html'], [x.titulo, p]]));
+    } else if (p.startsWith('financiamento/')) {
+      const faqValor = [...((h.match(/class="faq-artigo"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
+      if (faqValor.length) dadosEstruturados.push(ld({ '@type': 'FAQPage', mainEntity: faqValor.map((m) => ({ '@type': 'Question', name: texto(m[1]), acceptedAnswer: { '@type': 'Answer', text: texto(m[2]) } })) }));
+      dadosEstruturados.push(ld({ '@type': 'WebPage', name: h1, description: desc, url, dateModified: hojeISO, inLanguage: 'pt-BR', author: { '@type': 'Organization', name: 'Equipe Financie Imóvel', url: `${dominio}/sobre.html` }, isPartOf: { '@type': 'WebSite', name: 'Financie Imóvel', url: `${dominio}/` } }));
+      dadosEstruturados.push(migalhas([['Início', ''], ['Quanto posso financiar', 'quanto-posso-financiar.html'], [h1, p]]));
     } else if (p.startsWith('bancos/')) {
       const faqBanco = [...((h.match(/class="faq-artigo"[\s\S]*?<\/section>/) || [''])[0]).matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
       if (faqBanco.length) dadosEstruturados.push(ld({ '@type': 'FAQPage', mainEntity: faqBanco.map((m) => ({ '@type': 'Question', name: texto(m[1]), acceptedAnswer: { '@type': 'Answer', text: texto(m[2]) } })) }));
@@ -476,6 +587,7 @@ ${topo}
 - [Ranking das taxas do mês](${dominio}/ranking-taxas-financiamento-imobiliario.html): ranking por modalidade, com variação no mês.
 - [Simulador por banco](${dominio}/bancos.html): uma página para cada instituição (${ids.map((id) => nomeDe(id)).join(', ')}).
 - [Quanto posso financiar](${dominio}/quanto-posso-financiar.html): valor máximo de imóvel pela renda.
+- Parcela e renda necessária por valor financiado: ${VALORES.map((v) => `[${rotuloValor(v)}](${dominio}/${paginaValor(v)})`).join(', ')}.
 - [Blog](${dominio}/blog.html): SAC ou Price, FGTS, ITBI e cartório, portabilidade, amortização, reforma.
 - [Tabela completa em CSV](${dominio}/dados/ranking-taxas.csv)
 - [Quem somos e metodologia](${dominio}/sobre.html)

@@ -26,7 +26,9 @@ if (bancos.length < 8) erros.push(`só ${bancos.length} páginas de banco (míni
 const blog = readdirSync(join(raiz, 'blog')).filter((n) => n.endsWith('.html'));
 if (!blog.length) erros.push('nenhum artigo no blog');
 
-const paginas = [...fixas.filter((f) => f.endsWith('.html')), ...bancos.map((n) => 'bancos/' + n), ...blog.map((n) => 'blog/' + n)].filter((p) => existsSync(join(raiz, p)));
+const valores = existsSync(join(raiz, 'financiamento')) ? readdirSync(join(raiz, 'financiamento')).filter((n) => n.endsWith('.html')) : [];
+if (valores.length < 5) erros.push(`só ${valores.length} páginas por valor (mínimo 5)`);
+const paginas = [...fixas.filter((f) => f.endsWith('.html')), ...bancos.map((n) => 'bancos/' + n), ...blog.map((n) => 'blog/' + n), ...valores.map((n) => 'financiamento/' + n)].filter((p) => existsSync(join(raiz, p)));
 const PROIBIDO = [/\bNaN\b/, /\bundefined\b/, /\[object Object\]/, /\b0,00% ao ano/, /\$\{[^}]*\}/];
 for (const p of paginas) {
   const h = ler(p);
