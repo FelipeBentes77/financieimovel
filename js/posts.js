@@ -1,6 +1,28 @@
 /* Gerado por gerar-blog.mjs. Não edite à mão: altere os textos em conteudo/blog/ e rode o script. */
 window.POSTS = [
  {
+  "slug": "como-simular-financiamento-imobiliario",
+  "titulo": "Simulação de financiamento imobiliário: como ler o resultado",
+  "resumo": "O que entra na parcela, por que a taxa do simulador nem sempre é a sua e como comparar as simulações de bancos diferentes.",
+  "categoria": "Crédito",
+  "data": "6 dez 2026",
+  "iso": "2026-12-06",
+  "mod": "2026-12-06",
+  "minutos": 6,
+  "cor": "#ff5c39"
+ },
+ {
+  "slug": "quanto-dar-de-entrada-no-imovel",
+  "titulo": "Entrada do imóvel: quanto dar e como juntar",
+  "resumo": "Qual é a entrada mínima, quanto uma entrada maior economiza em juros e um plano simples para juntar o valor.",
+  "categoria": "Planejamento",
+  "data": "6 dez 2026",
+  "iso": "2026-12-06",
+  "mod": "2026-12-06",
+  "minutos": 6,
+  "cor": "#ffd23f"
+ },
+ {
   "slug": "como-aumentar-as-chances-de-aprovacao-do-financiamento",
   "titulo": "Como aumentar as chances de aprovação do financiamento",
   "resumo": "O que o banco analisa antes de liberar o crédito e o que fazer nos meses anteriores para chegar com o perfil mais forte.",
