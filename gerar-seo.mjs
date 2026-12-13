@@ -565,6 +565,8 @@ ${dadosEstruturados.join('\n')}${dadosEstruturados.length ? '\n' : ''}<!--seo:fi
   h = h.replace(/<meta property="og:(type|title|description)"[^>]*>\n/g, '');
   h = /<!--seo:inicio-->[\s\S]*?<!--seo:fim-->/.test(h) ? h.replace(/<!--seo:inicio-->[\s\S]*?<!--seo:fim-->/, () => bloco)
     : h.replace(/(<meta name="description"[^>]*>\n)/, (m) => `${m}${bloco}\n`);
+  // toda tabela fica dentro de uma caixa com rolagem lateral, para nunca alargar a página no celular
+  h = h.replace(/(<div class="tabela-rolagem">\s*)?<table\b[\s\S]*?<\/table>(\s*<\/div>)?/g, (m, antes) => antes ? m : `<div class="tabela-rolagem">${m}</div>`);
   gravar(p, h);
 }
 const hoje = hojeISO;

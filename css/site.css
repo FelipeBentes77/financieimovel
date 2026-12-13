@@ -567,3 +567,15 @@ dialog::backdrop { background: rgba(10, 17, 54, .6); }
 .links-valores a { display: inline-block; padding: 9px 16px; border-radius: 99px; background: #fff; border: 1.5px solid #b9bfdd; color: var(--marinho); font-weight: 700; text-decoration: none; font-size: .95rem; }
 .links-valores a:hover { background: var(--marinho); border-color: var(--marinho); color: #fff; }
 @media (max-width: 760px) { .resumo-valor { grid-template-columns: 1fr 1fr; } }
+
+/* Celular: nenhuma coluna pode ficar mais larga que a tela (tabelas largas rolam dentro da própria caixa) */
+.post > *, .tabelas > *, .hero-grade > *, .comp > *, .calc > *, .guias > * { min-width: 0; }
+.tabela-taxas, .artigo .tabela-rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 1000px) {
+  .post, .ebook-hero .container, .hero-grade, .tabelas, .comp, .calc, .guias { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .tabela-taxas th, .tabela-taxas td { padding: 10px 8px; }
+  .artigo table { font-size: .88rem; }
+  .artigo th, .artigo td { padding: 8px 7px; }
+}
