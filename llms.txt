@@ -9,18 +9,18 @@
 
 ## Menores taxas médias (SFH com correção pela TR)
 1. Caixa: 7,92% ao ano
-2. Poupex: 9,76% ao ano
-3. Banpará: 10,08% ao ano
-4. Banrisul: 10,40% ao ano
-5. Banese: 10,52% ao ano
-6. Sicredi: 10,54% ao ano
-7. Banestes: 10,61% ao ano
-8. Banco do Brasil: 10,86% ao ano
+2. Inter: 9,45% ao ano
+3. Poupex: 9,76% ao ano
+4. Banpará: 10,08% ao ano
+5. Sicoob: 10,09% ao ano
+6. Banrisul: 10,40% ao ano
+7. Banese: 10,52% ao ano
+8. Sicredi: 10,54% ao ano
 
 ## Páginas principais
 - [Comparador de bancos](https://www.financieimovel.com.br/comparar.html): parcela, CET e custo total do financiamento em cada banco, para o valor informado.
 - [Ranking das taxas do mês](https://www.financieimovel.com.br/ranking-taxas-financiamento-imobiliario.html): ranking por modalidade, com variação no mês.
-- [Simulador por banco](https://www.financieimovel.com.br/bancos.html): uma página para cada instituição (Santander, XP, Poupex, Banrisul, Banestes, Banese, Sicredi, Caixa, Itaú, Bradesco, Banco do Brasil, OXY CH, Daycoval, Banco Bari, Banpará).
+- [Simulador por banco](https://www.financieimovel.com.br/bancos.html): uma página para cada instituição (Santander, XP, Poupex, Banrisul, Banestes, Banese, Sicredi, Sicoob, Caixa, Inter, Itaú, Bradesco, Banco do Brasil, OXY CH, Daycoval, Banco Bari, Banpará).
 - [Quanto posso financiar](https://www.financieimovel.com.br/quanto-posso-financiar.html): valor máximo de imóvel pela renda.
 - Parcela e renda necessária por valor financiado: [R$ 150 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-150-mil.html), [R$ 200 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-200-mil.html), [R$ 250 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-250-mil.html), [R$ 300 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-300-mil.html), [R$ 350 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-350-mil.html), [R$ 400 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-400-mil.html), [R$ 500 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-500-mil.html), [R$ 600 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-600-mil.html), [R$ 700 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-700-mil.html), [R$ 800 mil](https://www.financieimovel.com.br/financiamento/financiamento-de-800-mil.html), [R$ 1 milhão](https://www.financieimovel.com.br/financiamento/financiamento-de-1-milhao.html).
 - [Blog](https://www.financieimovel.com.br/blog.html): SAC ou Price, FGTS, ITBI e cartório, portabilidade, amortização, reforma.

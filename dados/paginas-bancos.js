@@ -11,7 +11,9 @@ window.PAGINAS_BANCOS = {
  "92702067": "bancos/financiamento-imobiliario-banrisul.html",
  "00655522": "bancos/financiamento-imobiliario-poupex.html",
  "01181521": "bancos/financiamento-imobiliario-sicredi.html",
+ "02038232": "bancos/financiamento-imobiliario-sicoob.html",
  "00360305": "bancos/financiamento-imobiliario-caixa.html",
+ "00416968": "bancos/financiamento-imobiliario-inter.html",
  "00000000": "bancos/financiamento-imobiliario-banco-do-brasil.html",
  "00556603": "bancos/financiamento-imobiliario-banco-bari.html",
  "04913711": "bancos/financiamento-imobiliario-banpara.html"

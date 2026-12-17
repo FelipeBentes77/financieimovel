@@ -1,5 +1,5 @@
 window.TAXAS_SNAPSHOT = {
- "geradoEm": "2026-12-16T18:24:26.282Z",
+ "geradoEm": "2026-12-17T15:36:45.834Z",
  "mes": "2026-11",
  "linhas": [
   {
@@ -86,6 +86,16 @@ window.TAXAS_SNAPSHOT = {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
    "Posicao": 6,
+   "InstituicaoFinanceira": "BANCO SICOOB S.A.",
+   "TaxaJurosAoMes": 0.9,
+   "TaxaJurosAoAno": 11.39,
+   "cnpj8": "02038232",
+   "anoMes": "2026-11"
+  },
+  {
+   "Mes": "Nov-2026",
+   "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
+   "Posicao": 7,
    "InstituicaoFinanceira": "CAIXA ECONOMICA FEDERAL",
    "TaxaJurosAoMes": 0.95,
    "TaxaJurosAoAno": 11.97,
@@ -95,7 +105,17 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
-   "Posicao": 7,
+   "Posicao": 8,
+   "InstituicaoFinanceira": "BANCO INTER",
+   "TaxaJurosAoMes": 0.96,
+   "TaxaJurosAoAno": 12.19,
+   "cnpj8": "00416968",
+   "anoMes": "2026-11"
+  },
+  {
+   "Mes": "Nov-2026",
+   "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
+   "Posicao": 9,
    "InstituicaoFinanceira": "BCO SANTANDER (BRASIL) S.A.",
    "TaxaJurosAoMes": 0.98,
    "TaxaJurosAoAno": 12.4,
@@ -105,7 +125,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
-   "Posicao": 8,
+   "Posicao": 10,
    "InstituicaoFinanceira": "ITAÚ UNIBANCO S.A.",
    "TaxaJurosAoMes": 0.98,
    "TaxaJurosAoAno": 12.41,
@@ -115,7 +135,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
-   "Posicao": 9,
+   "Posicao": 11,
    "InstituicaoFinanceira": "BCO BRADESCO S.A.",
    "TaxaJurosAoMes": 1,
    "TaxaJurosAoAno": 12.65,
@@ -125,7 +145,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em TR",
-   "Posicao": 10,
+   "Posicao": 12,
    "InstituicaoFinanceira": "BCO DO BRASIL S.A.",
    "TaxaJurosAoMes": 1.1,
    "TaxaJurosAoAno": 14.05,
@@ -136,6 +156,16 @@ window.TAXAS_SNAPSHOT = {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em IPCA",
    "Posicao": 2,
+   "InstituicaoFinanceira": "BANCO SICOOB S.A.",
+   "TaxaJurosAoMes": 0.79,
+   "TaxaJurosAoAno": 9.92,
+   "cnpj8": "02038232",
+   "anoMes": "2026-11"
+  },
+  {
+   "Mes": "Nov-2026",
+   "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em IPCA",
+   "Posicao": 3,
    "InstituicaoFinanceira": "OXY CH",
    "TaxaJurosAoMes": 1,
    "TaxaJurosAoAno": 12.71,
@@ -145,7 +175,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em IPCA",
-   "Posicao": 3,
+   "Posicao": 4,
    "InstituicaoFinanceira": "BCO DAYCOVAL S.A",
    "TaxaJurosAoMes": 1.21,
    "TaxaJurosAoAno": 15.48,
@@ -155,7 +185,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas de mercado - Pós-fixado referenciado em IPCA",
-   "Posicao": 4,
+   "Posicao": 5,
    "InstituicaoFinanceira": "BANCO BARI S.A.",
    "TaxaJurosAoMes": 1.29,
    "TaxaJurosAoAno": 16.63,
@@ -186,6 +216,16 @@ window.TAXAS_SNAPSHOT = {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
    "Posicao": 2,
+   "InstituicaoFinanceira": "BANCO INTER",
+   "TaxaJurosAoMes": 0.76,
+   "TaxaJurosAoAno": 9.45,
+   "cnpj8": "00416968",
+   "anoMes": "2026-11"
+  },
+  {
+   "Mes": "Nov-2026",
+   "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
+   "Posicao": 3,
    "InstituicaoFinanceira": "APE POUPEX",
    "TaxaJurosAoMes": 0.78,
    "TaxaJurosAoAno": 9.76,
@@ -195,7 +235,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 3,
+   "Posicao": 4,
    "InstituicaoFinanceira": "BCO DO EST. DO PA S.A.",
    "TaxaJurosAoMes": 0.8,
    "TaxaJurosAoAno": 10.08,
@@ -205,7 +245,17 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 4,
+   "Posicao": 5,
+   "InstituicaoFinanceira": "BANCO SICOOB S.A.",
+   "TaxaJurosAoMes": 0.8,
+   "TaxaJurosAoAno": 10.09,
+   "cnpj8": "02038232",
+   "anoMes": "2026-11"
+  },
+  {
+   "Mes": "Nov-2026",
+   "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
+   "Posicao": 6,
    "InstituicaoFinanceira": "BCO DO ESTADO DO RS S.A.",
    "TaxaJurosAoMes": 0.83,
    "TaxaJurosAoAno": 10.4,
@@ -215,7 +265,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 5,
+   "Posicao": 7,
    "InstituicaoFinanceira": "BCO DO EST. DE SE S.A.",
    "TaxaJurosAoMes": 0.84,
    "TaxaJurosAoAno": 10.52,
@@ -225,7 +275,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 6,
+   "Posicao": 8,
    "InstituicaoFinanceira": "BANCO COOPERATIVO SICREDI",
    "TaxaJurosAoMes": 0.84,
    "TaxaJurosAoAno": 10.54,
@@ -235,7 +285,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 7,
+   "Posicao": 9,
    "InstituicaoFinanceira": "BCO BANESTES S.A.",
    "TaxaJurosAoMes": 0.84,
    "TaxaJurosAoAno": 10.61,
@@ -245,7 +295,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 8,
+   "Posicao": 10,
    "InstituicaoFinanceira": "BCO DO BRASIL S.A.",
    "TaxaJurosAoMes": 0.86,
    "TaxaJurosAoAno": 10.86,
@@ -255,7 +305,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 9,
+   "Posicao": 11,
    "InstituicaoFinanceira": "BCO BRADESCO S.A.",
    "TaxaJurosAoMes": 0.93,
    "TaxaJurosAoAno": 11.8,
@@ -265,7 +315,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 10,
+   "Posicao": 12,
    "InstituicaoFinanceira": "BCO SANTANDER (BRASIL) S.A.",
    "TaxaJurosAoMes": 0.94,
    "TaxaJurosAoAno": 11.85,
@@ -275,7 +325,7 @@ window.TAXAS_SNAPSHOT = {
   {
    "Mes": "Nov-2026",
    "Modalidade": "Financiamento imobiliário com taxas reguladas - Pós-fixado referenciado em TR",
-   "Posicao": 11,
+   "Posicao": 13,
    "InstituicaoFinanceira": "ITAÚ UNIBANCO S.A.",
    "TaxaJurosAoMes": 0.94,
    "TaxaJurosAoAno": 11.85,
