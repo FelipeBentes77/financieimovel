@@ -4,7 +4,7 @@
 
 ## Dados
 - Fonte: dados abertos do Banco Central do Brasil (taxas médias de juros por instituição, modalidades de financiamento imobiliário).
-- Mês dos contratos na divulgação mais recente: novembro de 2026. Página atualizada em dezembro de 2026.
+- Mês dos contratos na divulgação mais recente: novembro de 2026. Página atualizada em janeiro de 2027.
 - A taxa publicada é a média dos contratos de cada instituição no mês; a taxa oferecida a cada pessoa depende da análise de crédito.
 
 ## Menores taxas médias (SFH com correção pela TR)
